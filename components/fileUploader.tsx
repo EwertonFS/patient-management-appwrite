@@ -3,16 +3,11 @@ import Image from "next/image";
 import React, { useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 
-type FileUploaderProps = {
-  files: File[] | undefined;
-  onChange: (files: File[]) => void;
-};
-
-const FileUploader = ({ files, onChange }) => {
+const FileUploader = ({ files, onChange }: { files: File[] | undefined; onChange: (files: File[]) => void }) => {
   const onDrop = useCallback((acceptedFiles: File[]) => {
     onChange(acceptedFiles);
-  }, []);
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
+  }, [onChange]);
+  const { getRootProps, getInputProps } = useDropzone({ onDrop });
 
   return (
     <div {...getRootProps()} className="file-upload">

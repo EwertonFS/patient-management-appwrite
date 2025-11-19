@@ -70,7 +70,7 @@ const RegisterForm = ({ user }: { user: User }) => {
         birthDate: new Date(values.birthDate),
         identificationDocument: formData,
       };
-      //@ts-ignore
+      //@ts-expect-error Type mismatch with registerPatient params
       const newPatient = await registerPatient(patientData);
 
       console.log(newPatient);

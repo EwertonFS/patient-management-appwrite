@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 // export const parseStringify = (value: any) => JSON.parse(JSON.stringify(value));
-export const parseStringify = (value: any) => {
+export const parseStringify = (value: unknown) => {
   if (value === undefined || value === null) {
     console.error("Valor inválido para parseStringify:", value);
     return null; // Ou retorne um valor padrão apropriado

@@ -2,7 +2,7 @@ import AppointmentForm from "@/components/forms/AppointmentForm";
 import { getPatient } from "@/lib/actions/patient.actions";
 import Image from "next/image";
 
-export const NewAppointment = async ({
+const NewAppointment = async ({
   params: { userId },
 }: SearchParamProps) => {
   
@@ -40,10 +40,7 @@ export const NewAppointment = async ({
             type="create"
             userId={userId}
             patientId={patient ? patient.$id : "null"}
-            // appointment={undefined}
-            // setOpen={function (open: boolean): void {
-            //   throw new Error("Function not implemented.");
-            // }}
+            appointment={undefined}
           />
         </div>
 

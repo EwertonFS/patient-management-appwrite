@@ -80,7 +80,7 @@ export const columns: ColumnDef<Appointment>[] = [
       return (
         <div className="flex items-center gap-3">
           <Image
-            src={doctor?.image!}
+            src={doctor ? doctor.image : "/assets/images/default-doctor.png"}
             alt="doctor"
             width={100}
             height={100}
@@ -91,9 +91,8 @@ export const columns: ColumnDef<Appointment>[] = [
       );
     },
   },
-  ,
-  {
-    id: "actions",
+ {
+   id: "actions",
     header: () => <div className="pl-4">Actions</div>,
     // descobrir essa tipagem no row
     cell: ({ row: { original: data } }) => {
